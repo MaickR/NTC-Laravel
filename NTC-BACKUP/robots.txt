@@ -1,0 +1,11 @@
+# NTC Travels & Dreams - robots.txt
+# https://www.ntcluxurytravels.com
+
+User-agent: *
+Allow: /
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /junk/
+
+# Sitemap
+Sitemap: https://www.ntcluxurytravels.com/sitemap.xml
