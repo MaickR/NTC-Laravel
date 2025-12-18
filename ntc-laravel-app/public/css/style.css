@@ -4497,7 +4497,7 @@ section.call-to-action1 .call-main1 .video-button .call-button {
 }
 
 section.call-to-action.maincounter {
-  background-image: url(../images/calltoaction3.html);
+  background-image: url(../images/bg/bg6.jpg);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -5343,7 +5343,7 @@ a.lb-close {
 
 .error.error1:before {
   content: "";
-  background: url(../images/trending-bg.html) no-repeat;
+  background: url(../images/bg/bg7.jpg) no-repeat;
   background-size: cover;
   background-attachment: fixed;
   position: absolute;

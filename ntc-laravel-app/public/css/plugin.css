@@ -6034,40 +6034,40 @@ Change the following styles to modify the appearance of the menu.
   background-size: 40px 40px;
 }
 .cd-dropdown-content .cd-dropdown-icons .cd-dropdown-item.item-1::before {
-  background-image: url("../img/nucleo-icon-1.html");
+    background-image: url("../images/icons/002-safari.png");
 }
 .cd-dropdown-content .cd-dropdown-icons .cd-dropdown-item.item-2::before {
-  background-image: url("../img/nucleo-icon-2.html");
+    background-image: url("../images/icons/003-hiking.png");
 }
 .cd-dropdown-content .cd-dropdown-icons .cd-dropdown-item.item-3::before {
-  background-image: url("../img/nucleo-icon-3.html");
+    background-image: url("../images/icons/004-camping-tent.png");
 }
 .cd-dropdown-content .cd-dropdown-icons .cd-dropdown-item.item-4::before {
-  background-image: url("../img/nucleo-icon-4.html");
+    background-image: url("../images/icons/005-sunbed.png");
 }
 .cd-dropdown-content .cd-dropdown-icons .cd-dropdown-item.item-5::before {
-  background-image: url("../img/nucleo-icon-5.html");
+    background-image: url("../images/icons/006-surf.png");
 }
 .cd-dropdown-content .cd-dropdown-icons .cd-dropdown-item.item-6::before {
-  background-image: url("../img/nucleo-icon-6.html");
+    background-image: url("../images/icons/007-hiking-1.png");
 }
 .cd-dropdown-content .cd-dropdown-icons .cd-dropdown-item.item-7::before {
-  background-image: url("../img/nucleo-icon-7.html");
+    background-image: url("../images/icons/008-cycling.png");
 }
 .cd-dropdown-content .cd-dropdown-icons .cd-dropdown-item.item-8::before {
-  background-image: url("../img/nucleo-icon-8.html");
+    background-image: url("../images/icons/009-airplane.png");
 }
 .cd-dropdown-content .cd-dropdown-icons .cd-dropdown-item.item-9::before {
-  background-image: url("../img/nucleo-icon-9.html");
+    background-image: url("../images/icons/002-safari.png");
 }
 .cd-dropdown-content .cd-dropdown-icons .cd-dropdown-item.item-10::before {
-  background-image: url("../img/nucleo-icon-10.html");
+    background-image: url("../images/icons/003-hiking.png");
 }
 .cd-dropdown-content .cd-dropdown-icons .cd-dropdown-item.item-11::before {
-  background-image: url("../img/nucleo-icon-11.html");
+    background-image: url("../images/icons/004-camping-tent.png");
 }
 .cd-dropdown-content .cd-dropdown-icons .cd-dropdown-item.item-12::before {
-  background-image: url("../img/nucleo-icon-12.html");
+    background-image: url("../images/icons/005-sunbed.png");
 }
 @media only screen and (min-width: 1024px) {
   .cd-dropdown-content {
