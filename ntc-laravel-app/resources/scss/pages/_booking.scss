@@ -1,0 +1,415 @@
+// ==========================================================================
+// Booking Pages — NTC Luxury Travels
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Booking Page Layout
+// --------------------------------------------------------------------------
+.booking-page {
+  padding: 8rem 0;
+  background-color: $ntc-gray-100;
+  
+  @include respond-below('md') {
+    padding: 5rem 0;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Booking Steps
+// --------------------------------------------------------------------------
+.booking-steps {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 4rem;
+  
+  @include respond-below('md') {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 3rem;
+    background-color: $ntc-white;
+    border-radius: $border-radius;
+    box-shadow: $box-shadow-sm;
+    
+    .step-number {
+      @include flex-center();
+      width: 4rem;
+      height: 4rem;
+      background-color: $ntc-gray-200;
+      color: $ntc-gray-600;
+      border-radius: 50%;
+      font-weight: $font-weight-bold;
+    }
+    
+    .step-text {
+      font-weight: $font-weight-medium;
+      color: $ntc-gray-600;
+    }
+    
+    &.active,
+    &.completed {
+      .step-number {
+        background-color: $ntc-primary;
+        color: $ntc-white;
+      }
+      
+      .step-text {
+        color: $ntc-secondary;
+      }
+    }
+    
+    &.completed {
+      .step-number::before {
+        content: '\f00c';
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Booking Form Container
+// --------------------------------------------------------------------------
+.booking-form-container {
+  background-color: $ntc-white;
+  border-radius: $border-radius-lg;
+  padding: 4rem;
+  box-shadow: $box-shadow-card;
+  
+  @include respond-below('md') {
+    padding: 2rem;
+  }
+  
+  h3 {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid $ntc-gray-200;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Customer Information
+// --------------------------------------------------------------------------
+.customer-information {
+  margin-bottom: 4rem;
+  
+  .info-box {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    background-color: $ntc-gray-100;
+    border-radius: $border-radius;
+    margin-bottom: 2rem;
+    
+    i {
+      font-size: 3rem;
+      color: $ntc-primary;
+      background-color: $ntc-white;
+      padding: 1.5rem;
+      border-radius: 50%;
+    }
+    
+    .info-content {
+      h6 {
+        margin-bottom: 0.5rem;
+        font-weight: $font-weight-semibold;
+      }
+      
+      small {
+        color: $ntc-gray-500;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Payment Options
+// --------------------------------------------------------------------------
+.payment-options {
+  margin-bottom: 4rem;
+  
+  .nav-tabs {
+    border: none;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    
+    .nav-link {
+      border: 2px solid $ntc-gray-200;
+      border-radius: $border-radius;
+      padding: 1.5rem 3rem;
+      font-weight: $font-weight-semibold;
+      color: $ntc-gray-600;
+      @include transition();
+      
+      &:hover,
+      &.active {
+        border-color: $ntc-primary;
+        color: $ntc-primary;
+        background-color: rgba($ntc-primary, 0.05);
+      }
+    }
+  }
+  
+  .tab-content {
+    padding: 2rem;
+    background-color: $ntc-gray-100;
+    border-radius: $border-radius;
+  }
+}
+
+.card-detail {
+  .card-icons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    
+    i {
+      font-size: 3rem;
+      color: $ntc-gray-400;
+    }
+  }
+}
+
+.paypal-card {
+  text-align: center;
+  padding: 3rem;
+  
+  i.fab.fa-paypal {
+    font-size: 5rem;
+    color: #003087;
+    margin-bottom: 2rem;
+  }
+  
+  p {
+    margin-bottom: 2rem;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Booking Terms
+// --------------------------------------------------------------------------
+.booking-terms {
+  padding-top: 3rem;
+  border-top: 2px solid $ntc-gray-200;
+  
+  .terms-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    
+    input {
+      margin-top: 0.3rem;
+    }
+    
+    label {
+      margin-bottom: 0;
+      font-weight: $font-weight-normal;
+      
+      a {
+        color: $ntc-primary;
+        text-decoration: underline;
+      }
+    }
+  }
+  
+  .btn-confirm {
+    @include btn-ntc-primary();
+    width: 100%;
+    padding: 1.5rem;
+    font-size: 1.8rem;
+    
+    @include respond-to('lg') {
+      width: auto;
+      min-width: 25rem;
+      float: right;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Booking Sidebar Summary
+// --------------------------------------------------------------------------
+.booking-summary {
+  background-color: $ntc-white;
+  border-radius: $border-radius-lg;
+  padding: 3rem;
+  box-shadow: $box-shadow-card;
+  position: sticky;
+  top: 10rem;
+  
+  h4 {
+    margin-bottom: 2rem;
+  }
+  
+  .summary-tour {
+    display: flex;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid $ntc-gray-200;
+    
+    .tour-thumb {
+      width: 10rem;
+      height: 8rem;
+      flex-shrink: 0;
+      border-radius: $border-radius;
+      overflow: hidden;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    
+    .tour-info {
+      h5 {
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+      }
+      
+      .rating {
+        margin-bottom: 0.5rem;
+      }
+      
+      p {
+        font-size: $font-size-sm;
+        color: $ntc-gray-500;
+        margin-bottom: 0;
+        
+        i {
+          margin-right: 0.5rem;
+          color: $ntc-primary;
+        }
+      }
+    }
+  }
+  
+  .summary-details {
+    margin-bottom: 2rem;
+    
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid $ntc-gray-100;
+      
+      &:last-child {
+        border-bottom: none;
+      }
+      
+      span {
+        color: $ntc-gray-600;
+      }
+      
+      strong {
+        color: $ntc-secondary;
+      }
+    }
+  }
+  
+  .summary-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem 0;
+    border-top: 2px solid $ntc-gray-200;
+    
+    span {
+      font-size: 1.8rem;
+      font-weight: $font-weight-semibold;
+    }
+    
+    .total-price {
+      color: $ntc-primary;
+      font-size: 2.4rem;
+      font-weight: $font-weight-bold;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Confirmation Page
+// --------------------------------------------------------------------------
+.confirmation-page {
+  padding: 8rem 0;
+  text-align: center;
+  
+  .confirmation-icon {
+    @include flex-center();
+    width: 12rem;
+    height: 12rem;
+    margin: 0 auto 3rem;
+    background-color: $ntc-success;
+    color: $ntc-white;
+    border-radius: 50%;
+    font-size: 5rem;
+    
+    &::before {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+    }
+  }
+  
+  h1 {
+    margin-bottom: 1.5rem;
+  }
+  
+  p {
+    font-size: 1.8rem;
+    color: $ntc-gray-600;
+    margin-bottom: 3rem;
+  }
+  
+  .booking-reference {
+    display: inline-block;
+    padding: 1.5rem 3rem;
+    background-color: $ntc-gray-100;
+    border-radius: $border-radius;
+    margin-bottom: 4rem;
+    
+    span {
+      color: $ntc-gray-500;
+    }
+    
+    strong {
+      font-size: 2rem;
+      color: $ntc-primary;
+      margin-left: 1rem;
+    }
+  }
+  
+  .confirmation-details {
+    max-width: 60rem;
+    margin: 0 auto 4rem;
+    text-align: left;
+    background-color: $ntc-gray-100;
+    padding: 3rem;
+    border-radius: $border-radius-lg;
+    
+    h4 {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid $ntc-gray-200;
+      
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}

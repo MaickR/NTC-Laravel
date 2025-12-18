@@ -1,0 +1,154 @@
+// ==========================================================================
+// Formularios — NTC Luxury Travels
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Estilos base de inputs
+// --------------------------------------------------------------------------
+.form-control,
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='tel'],
+input[type='date'],
+input[type='number'],
+textarea,
+select {
+  width: 100%;
+  padding: 1.2rem 1.5rem;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  color: $ntc-gray-700;
+  background-color: $ntc-white;
+  border: 1px solid $ntc-gray-300;
+  border-radius: $border-radius;
+  @include transition();
+  
+  &::placeholder {
+    color: $ntc-gray-400;
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: $ntc-primary;
+    box-shadow: 0 0 0 3px rgba($ntc-primary, 0.15);
+  }
+  
+  &:disabled {
+    background-color: $ntc-gray-100;
+    cursor: not-allowed;
+  }
+}
+
+textarea {
+  min-height: 15rem;
+  resize: vertical;
+}
+
+// --------------------------------------------------------------------------
+// Labels
+// --------------------------------------------------------------------------
+label {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-weight: $font-weight-medium;
+  color: $ntc-gray-700;
+}
+
+// --------------------------------------------------------------------------
+// Form group
+// --------------------------------------------------------------------------
+.form-group {
+  margin-bottom: 2rem;
+}
+
+// --------------------------------------------------------------------------
+// Select personalizado (NiceSelect fallback)
+// --------------------------------------------------------------------------
+.input-box {
+  position: relative;
+  
+  select {
+    appearance: none;
+    padding-right: 4rem;
+    cursor: pointer;
+  }
+  
+  &::after {
+    content: '\f107'; // fa-chevron-down
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $ntc-gray-500;
+    pointer-events: none;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Checkbox y Radio
+// --------------------------------------------------------------------------
+input[type='checkbox'],
+input[type='radio'] {
+  width: auto;
+  margin-right: 0.8rem;
+  accent-color: $ntc-primary;
+}
+
+.custom-control-label {
+  font-weight: $font-weight-normal;
+  color: $ntc-gray-600;
+}
+
+// --------------------------------------------------------------------------
+// Formulario de búsqueda de tours (banner)
+// --------------------------------------------------------------------------
+.search-form,
+.banner-search-form {
+  background-color: $ntc-white;
+  padding: 3rem;
+  border-radius: $border-radius-lg;
+  box-shadow: $box-shadow-lg;
+  
+  .row {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 1.5rem;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Validación
+// --------------------------------------------------------------------------
+.is-invalid {
+  border-color: $ntc-danger !important;
+  
+  &:focus {
+    box-shadow: 0 0 0 3px rgba($ntc-danger, 0.15);
+  }
+}
+
+.invalid-feedback {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: $font-size-sm;
+  color: $ntc-danger;
+}
+
+.is-valid {
+  border-color: $ntc-success !important;
+}
+
+// --------------------------------------------------------------------------
+// Formulario de contacto
+// --------------------------------------------------------------------------
+.contact-form {
+  background-color: $ntc-gray-100;
+  padding: 4rem;
+  border-radius: $border-radius-lg;
+  
+  @include respond-below('md') {
+    padding: 2rem;
+  }
+}

@@ -1,0 +1,136 @@
+// ==========================================================================
+// Tipografía — NTC Luxury Travels
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Importar fuente Poppins
+// --------------------------------------------------------------------------
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+// --------------------------------------------------------------------------
+// Headings
+// --------------------------------------------------------------------------
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: $font-family-heading;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-heading;
+  color: $ntc-secondary;
+  margin-bottom: 1.5rem;
+}
+
+h1, .h1 {
+  font-size: 4.8rem;
+  
+  @include respond-below('md') {
+    font-size: 3.6rem;
+  }
+}
+
+h2, .h2 {
+  font-size: 3.6rem;
+  
+  @include respond-below('md') {
+    font-size: 2.8rem;
+  }
+}
+
+h3, .h3 {
+  font-size: 2.4rem;
+  
+  @include respond-below('md') {
+    font-size: 2rem;
+  }
+}
+
+h4, .h4 {
+  font-size: 2rem;
+}
+
+h5, .h5 {
+  font-size: 1.8rem;
+}
+
+h6, .h6 {
+  font-size: 1.6rem;
+}
+
+// --------------------------------------------------------------------------
+// Párrafos y texto
+// --------------------------------------------------------------------------
+p {
+  margin-bottom: 1.5rem;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.lead {
+  font-size: 2rem;
+  font-weight: $font-weight-normal;
+  line-height: 1.7;
+}
+
+small,
+.small {
+  font-size: $font-size-sm;
+}
+
+// --------------------------------------------------------------------------
+// Estilos de texto
+// --------------------------------------------------------------------------
+.text-theme {
+  color: $ntc-primary !important;
+}
+
+.text-secondary {
+  color: $ntc-secondary !important;
+}
+
+strong,
+.fw-bold {
+  font-weight: $font-weight-bold;
+}
+
+.fw-semibold {
+  font-weight: $font-weight-semibold;
+}
+
+.fw-medium {
+  font-weight: $font-weight-medium;
+}
+
+// --------------------------------------------------------------------------
+// Sección título (patrón del template legacy)
+// --------------------------------------------------------------------------
+.section-title {
+  margin-bottom: 4rem;
+  
+  h4 {
+    color: $ntc-primary;
+    font-size: 1.8rem;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  
+  h2 {
+    margin-bottom: 1rem;
+    
+    .theme {
+      color: $ntc-primary;
+    }
+  }
+  
+  p {
+    color: $ntc-gray-500;
+    max-width: 60rem;
+  }
+  
+  &.text-center p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

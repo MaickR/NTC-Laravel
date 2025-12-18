@@ -1,0 +1,92 @@
+// ==========================================================================
+// Grid y Container — NTC Luxury Travels
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Ajustes al container de Bootstrap
+// --------------------------------------------------------------------------
+.container,
+.container-fluid,
+.container-sm,
+.container-md,
+.container-lg,
+.container-xl,
+.container-xxl {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  
+  @include respond-to('md') {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Secciones
+// --------------------------------------------------------------------------
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+// Espaciado vertical de secciones
+.section {
+  padding: 8rem 0;
+  
+  @include respond-below('md') {
+    padding: 5rem 0;
+  }
+}
+
+.section-sm {
+  padding: 4rem 0;
+  
+  @include respond-below('md') {
+    padding: 3rem 0;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Shapes decorativas (del template legacy)
+// --------------------------------------------------------------------------
+.section-shape {
+  position: absolute;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  
+  svg {
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 5rem;
+  }
+  
+  &.section-shape-top {
+    top: 0;
+    
+    svg {
+      transform: rotate(180deg);
+    }
+  }
+  
+  &.section-shape-bottom {
+    bottom: 0;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Row con gap personalizado
+// --------------------------------------------------------------------------
+.row-gap {
+  --bs-gutter-y: 3rem;
+}
+
+// --------------------------------------------------------------------------
+// Centrado de contenido
+// --------------------------------------------------------------------------
+.content-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+}

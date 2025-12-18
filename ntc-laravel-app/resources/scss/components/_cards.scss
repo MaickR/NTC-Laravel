@@ -1,0 +1,180 @@
+// ==========================================================================
+// Cards — NTC Luxury Travels
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Card base (tour, destino, blog)
+// --------------------------------------------------------------------------
+.trend-item,
+.card-ntc {
+  position: relative;
+  background-color: $ntc-white;
+  border-radius: $border-radius;
+  overflow: hidden;
+  box-shadow: $box-shadow-card;
+  @include card-hover();
+}
+
+// --------------------------------------------------------------------------
+// Card imagen
+// --------------------------------------------------------------------------
+.trend-image,
+.card-ntc__image {
+  position: relative;
+  overflow: hidden;
+  
+  img {
+    width: 100%;
+    height: 25rem;
+    object-fit: cover;
+    @include transition(transform, 0.5s);
+  }
+  
+  .trend-item:hover &,
+  .card-ntc:hover & {
+    img {
+      transform: scale(1.1);
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Card contenido
+// --------------------------------------------------------------------------
+.trend-content,
+.card-ntc__content {
+  padding: 2rem;
+  
+  h3 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    
+    a {
+      color: $ntc-secondary;
+      @include transition(color);
+      
+      &:hover {
+        color: $ntc-primary;
+      }
+    }
+  }
+  
+  h5 {
+    font-size: 1.4rem;
+    font-weight: $font-weight-medium;
+    color: $ntc-primary;
+    margin-bottom: 0.5rem;
+    
+    i {
+      margin-right: 0.5rem;
+    }
+  }
+  
+  p {
+    color: $ntc-gray-500;
+    font-size: $font-size-sm;
+    margin-bottom: 1rem;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Card badge (duración, etc.)
+// --------------------------------------------------------------------------
+.trend-meta,
+.card-ntc__badge {
+  position: absolute;
+  top: -2.5rem;
+  left: 2rem;
+  z-index: 2;
+  background-color: $ntc-primary;
+  color: $ntc-white;
+  padding: 0.8rem 1.5rem;
+  border-radius: $border-radius;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  
+  i {
+    margin-right: 0.5rem;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Card rating
+// --------------------------------------------------------------------------
+.rating-main,
+.card-ntc__rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  
+  .rating {
+    display: flex;
+    gap: 0.2rem;
+    
+    .fa-star {
+      color: $ntc-gray-300;
+      font-size: 1.4rem;
+      
+      &.checked {
+        color: $ntc-warning;
+      }
+    }
+  }
+  
+  span {
+    color: $ntc-gray-500;
+    font-size: $font-size-sm;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Card precio
+// --------------------------------------------------------------------------
+.entry-meta,
+.card-ntc__price {
+  .theme {
+    color: $ntc-primary;
+    font-size: 2rem;
+    font-weight: $font-weight-bold;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Card destino (overlay con texto)
+// --------------------------------------------------------------------------
+.destination-item {
+  position: relative;
+  border-radius: $border-radius;
+  overflow: hidden;
+  
+  img {
+    width: 100%;
+    height: 30rem;
+    object-fit: cover;
+    @include transition(transform, 0.5s);
+  }
+  
+  &:hover img {
+    transform: scale(1.1);
+  }
+  
+  .destination-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    z-index: 2;
+    
+    h3 {
+      color: $ntc-white;
+      margin-bottom: 0.5rem;
+    }
+    
+    p {
+      color: rgba($ntc-white, 0.8);
+      margin-bottom: 0;
+    }
+  }
+}

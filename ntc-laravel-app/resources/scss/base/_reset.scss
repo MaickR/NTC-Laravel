@@ -1,0 +1,92 @@
+// ==========================================================================
+// Reset/Normalize — NTC Luxury Travels
+// ==========================================================================
+
+// Configurar base 10px = 1rem para facilitar cálculos
+html {
+  font-size: 62.5%; // 10px = 1rem
+  scroll-behavior: smooth;
+}
+
+// Reset box-sizing global
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Body base
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-base;
+  color: $ntc-gray-700;
+  background-color: $ntc-white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Eliminar margen por defecto en elementos de bloque
+h1, h2, h3, h4, h5, h6,
+p, ul, ol, figure, blockquote {
+  margin: 0;
+}
+
+// Listas sin estilos por defecto cuando se usan en navegación
+ul[role='list'],
+ol[role='list'],
+nav ul,
+nav ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+// Imágenes responsive por defecto
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+// Heredar fuentes en formularios
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+// Enlaces sin subrayado por defecto
+a {
+  color: inherit;
+  text-decoration: none;
+  @include transition(color);
+  
+  &:hover {
+    color: $ntc-primary;
+  }
+}
+
+// Focus visible para accesibilidad
+:focus-visible {
+  outline: 3px solid $ntc-primary;
+  outline-offset: 2px;
+}
+
+// Reducir animaciones si el usuario lo prefiere
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

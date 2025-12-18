@@ -1,0 +1,36 @@
+// ==========================================================================
+// Funciones SCSS — NTC Luxury Travels
+// ==========================================================================
+
+/// Convierte px a rem (basado en 10px = 1rem)
+/// @param {Number} $px - Valor en píxeles
+/// @return {Number} - Valor en rem
+/// @example scss
+///   font-size: rem(24); // → 2.4rem
+@function rem($px) {
+  @return #{$px / 10}rem;
+}
+
+/// Calcula el ancho del contenedor fluido
+/// @param {Number} $columns - Número de columnas
+/// @param {Number} $total - Total de columnas (12 por defecto)
+/// @return {Percentage} - Porcentaje de ancho
+@function col-width($columns, $total: 12) {
+  @return percentage($columns / $total);
+}
+
+/// Genera un color más claro
+/// @param {Color} $color - Color base
+/// @param {Number} $percentage - Porcentaje de aclarado
+/// @return {Color} - Color aclarado
+@function tint($color, $percentage) {
+  @return mix(white, $color, $percentage);
+}
+
+/// Genera un color más oscuro
+/// @param {Color} $color - Color base
+/// @param {Number} $percentage - Porcentaje de oscurecido
+/// @return {Color} - Color oscurecido
+@function shade($color, $percentage) {
+  @return mix(black, $color, $percentage);
+}

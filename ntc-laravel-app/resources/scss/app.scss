@@ -1,0 +1,93 @@
+// ==========================================================================
+// NTC Luxury Travels — Archivo Principal SCSS
+// Arquitectura 7-1 Pattern
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// 1. Abstracts
+// Variables, mixins, funciones — No generan CSS por sí solos
+// --------------------------------------------------------------------------
+@import 'abstracts/variables';
+@import 'abstracts/functions';
+@import 'abstracts/mixins';
+
+// --------------------------------------------------------------------------
+// 2. Vendors
+// CSS de terceros (Bootstrap, FontAwesome, etc.)
+// Se importa después de variables para que use nuestras customizaciones
+// --------------------------------------------------------------------------
+@import 'vendors/bootstrap';
+
+// --------------------------------------------------------------------------
+// 3. Base
+// Reset, tipografía, utilidades globales
+// --------------------------------------------------------------------------
+@import 'base/reset';
+@import 'base/typography';
+@import 'base/utilities';
+
+// --------------------------------------------------------------------------
+// 4. Layout
+// Estructura principal del sitio
+// --------------------------------------------------------------------------
+@import 'layout/grid';
+@import 'layout/header';
+@import 'layout/footer';
+@import 'layout/sidebar';
+
+// --------------------------------------------------------------------------
+// 5. Components
+// Componentes reutilizables
+// --------------------------------------------------------------------------
+@import 'components/buttons';
+@import 'components/cards';
+@import 'components/forms';
+@import 'components/modals';
+
+// --------------------------------------------------------------------------
+// 6. Pages
+// Estilos específicos por página
+// --------------------------------------------------------------------------
+@import 'pages/home';
+@import 'pages/tour';
+@import 'pages/booking';
+
+// --------------------------------------------------------------------------
+// 7. Themes
+// Variaciones de tema
+// --------------------------------------------------------------------------
+@import 'themes/default';
+
+// --------------------------------------------------------------------------
+// Preloader (componente especial)
+// --------------------------------------------------------------------------
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $ntc-white;
+  transition: opacity 0.5s, visibility 0.5s;
+
+  &.loaded {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .spinner {
+    width: 5rem;
+    height: 5rem;
+    border: 4px solid $ntc-gray-200;
+    border-top-color: $ntc-primary;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

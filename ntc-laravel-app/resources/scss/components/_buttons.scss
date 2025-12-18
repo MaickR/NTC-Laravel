@@ -1,0 +1,87 @@
+// ==========================================================================
+// Botones — NTC Luxury Travels
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Botón principal NTC
+// --------------------------------------------------------------------------
+.nir-btn,
+.btn-ntc {
+  @include btn-ntc-primary();
+}
+
+.nir-btn-black,
+.btn-ntc-secondary {
+  @include btn-ntc-primary();
+  background-color: $ntc-secondary;
+  border-color: $ntc-secondary;
+  
+  &:hover,
+  &:focus {
+    background-color: darken($ntc-secondary, 10%);
+    border-color: darken($ntc-secondary, 10%);
+  }
+}
+
+// --------------------------------------------------------------------------
+// Botón outline
+// --------------------------------------------------------------------------
+.btn-ntc-outline {
+  @include btn-ntc-outline();
+}
+
+.btn-ntc-outline-white {
+  @include btn-ntc-outline();
+  color: $ntc-white;
+  border-color: $ntc-white;
+  
+  &:hover,
+  &:focus {
+    color: $ntc-secondary;
+    background-color: $ntc-white;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Tamaños
+// --------------------------------------------------------------------------
+.btn-sm {
+  padding: 0.8rem 2rem;
+  font-size: $font-size-sm;
+}
+
+.btn-lg {
+  padding: 1.5rem 4rem;
+  font-size: $font-size-lg;
+}
+
+// --------------------------------------------------------------------------
+// Botón de ancho completo
+// --------------------------------------------------------------------------
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+// --------------------------------------------------------------------------
+// Botón con icono
+// --------------------------------------------------------------------------
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  
+  i,
+  svg {
+    font-size: 1.2em;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Grupo de botones
+// --------------------------------------------------------------------------
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}

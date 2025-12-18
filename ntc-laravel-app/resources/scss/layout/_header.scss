@@ -1,0 +1,354 @@
+// ==========================================================================
+// Header — NTC Luxury Travels
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Top bar
+// --------------------------------------------------------------------------
+.top-bar {
+  background-color: $ntc-secondary;
+  padding: 1rem 0;
+  font-size: $font-size-sm;
+  color: $ntc-white;
+  
+  a {
+    color: rgba($ntc-white, 0.8);
+    
+    &:hover {
+      color: $ntc-white;
+    }
+  }
+  
+  .top-contact {
+    display: flex;
+    gap: 2rem;
+    
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      i {
+        color: $ntc-primary;
+      }
+    }
+  }
+  
+  .top-social {
+    display: flex;
+    gap: 1.5rem;
+    
+    a {
+      font-size: 1.4rem;
+      
+      &:hover {
+        color: $ntc-primary;
+      }
+    }
+  }
+  
+  @include respond-below('md') {
+    display: none;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Header principal
+// --------------------------------------------------------------------------
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-index-navbar;
+  background-color: $ntc-white;
+  box-shadow: $box-shadow-sm;
+  
+  &.header-transparent {
+    position: absolute;
+    width: 100%;
+    background-color: transparent;
+    box-shadow: none;
+    
+    .nav-link {
+      color: $ntc-white;
+      
+      &:hover,
+      &.active {
+        color: $ntc-primary;
+      }
+    }
+    
+    .logo-dark {
+      display: none;
+    }
+    
+    .logo-light {
+      display: block;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Navbar
+// --------------------------------------------------------------------------
+.navbar-ntc,
+.navbar {
+  padding: 1.5rem 0;
+  
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Logo
+// --------------------------------------------------------------------------
+.navbar-brand,
+.logo {
+  display: flex;
+  align-items: center;
+  
+  img {
+    height: 5rem;
+    width: auto;
+  }
+  
+  .logo-light {
+    display: none;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Menú de navegación
+// --------------------------------------------------------------------------
+.nav-menu,
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+  @include respond-below('lg') {
+    display: none;
+  }
+}
+
+.nav-link {
+  padding: 1rem 1.5rem;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $ntc-secondary;
+  border-radius: $border-radius;
+  @include transition();
+  @include focus-visible();
+  
+  &:hover,
+  &.active {
+    color: $ntc-primary;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Dropdown
+// --------------------------------------------------------------------------
+.nav-item.dropdown {
+  position: relative;
+  
+  .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    
+    &::after {
+      content: '\f107';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 1.2rem;
+      border: none;
+      @include transition(transform);
+    }
+  }
+  
+  &:hover .dropdown-toggle::after,
+  &.show .dropdown-toggle::after {
+    transform: rotate(180deg);
+  }
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: $z-index-dropdown;
+  min-width: 20rem;
+  padding: 1rem 0;
+  background-color: $ntc-white;
+  border: none;
+  border-radius: $border-radius;
+  box-shadow: $box-shadow-lg;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1rem);
+  @include transition();
+  
+  .nav-item.dropdown:hover &,
+  .nav-item.dropdown.show & {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-item {
+  display: block;
+  padding: 1rem 2rem;
+  font-size: $font-size-base;
+  color: $ntc-gray-700;
+  @include transition();
+  
+  &:hover,
+  &.active {
+    color: $ntc-primary;
+    background-color: $ntc-gray-100;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Acciones de navegación (búsqueda, login)
+// --------------------------------------------------------------------------
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.8rem;
+    color: $ntc-secondary;
+    background-color: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    @include transition();
+    
+    &:hover {
+      color: $ntc-white;
+      background-color: $ntc-primary;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Hamburger (móvil)
+// --------------------------------------------------------------------------
+.navbar-toggler,
+.hamburger {
+  display: none;
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  
+  @include respond-below('lg') {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  span {
+    display: block;
+    width: 2.5rem;
+    height: 0.3rem;
+    background-color: $ntc-secondary;
+    border-radius: 0.2rem;
+    @include transition();
+  }
+}
+
+// --------------------------------------------------------------------------
+// Menú móvil (offcanvas)
+// --------------------------------------------------------------------------
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  z-index: $z-index-modal;
+  width: 100%;
+  max-width: 35rem;
+  height: 100vh;
+  padding: 2rem;
+  background-color: $ntc-white;
+  box-shadow: $box-shadow-lg;
+  overflow-y: auto;
+  @include transition(right, 0.4s);
+  
+  &.open {
+    right: 0;
+  }
+  
+  .mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid $ntc-gray-200;
+  }
+  
+  .mobile-menu-close {
+    font-size: 2.4rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    
+    &:hover {
+      color: $ntc-primary;
+    }
+  }
+  
+  .mobile-nav {
+    .nav-link {
+      display: block;
+      padding: 1.5rem 0;
+      font-size: 1.8rem;
+      border-bottom: 1px solid $ntc-gray-100;
+    }
+    
+    .dropdown-menu {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      box-shadow: none;
+      padding-left: 2rem;
+      display: none;
+      
+      &.show {
+        display: block;
+      }
+    }
+  }
+}
+
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-index-modal - 1;
+  background-color: rgba($ntc-black, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  @include transition();
+  
+  &.open {
+    opacity: 1;
+    visibility: visible;
+  }
+}

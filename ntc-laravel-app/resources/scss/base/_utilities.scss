@@ -1,0 +1,114 @@
+// ==========================================================================
+// Utilidades — NTC Luxury Travels
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Colores de fondo
+// --------------------------------------------------------------------------
+.bg-theme {
+  background-color: $ntc-primary !important;
+}
+
+.bg-secondary {
+  background-color: $ntc-secondary !important;
+}
+
+.bg-grey {
+  background-color: $ntc-gray-100 !important;
+}
+
+.bg-white {
+  background-color: $ntc-white !important;
+}
+
+// --------------------------------------------------------------------------
+// Espaciado personalizado
+// --------------------------------------------------------------------------
+.py-section {
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+  
+  @include respond-below('md') {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+.mb-6 {
+  margin-bottom: 4rem !important;
+}
+
+// --------------------------------------------------------------------------
+// Bordes
+// --------------------------------------------------------------------------
+.border-b {
+  border-bottom: 1px solid $ntc-gray-200;
+}
+
+.rounded {
+  border-radius: $border-radius !important;
+}
+
+.rounded-lg {
+  border-radius: $border-radius-lg !important;
+}
+
+// --------------------------------------------------------------------------
+// Sombras
+// --------------------------------------------------------------------------
+.box-shadow {
+  box-shadow: $box-shadow-card;
+}
+
+// --------------------------------------------------------------------------
+// Texto
+// --------------------------------------------------------------------------
+.white {
+  color: $ntc-white !important;
+}
+
+.theme {
+  color: $ntc-primary !important;
+}
+
+.theme1 {
+  color: $ntc-primary;
+  font-weight: $font-weight-semibold;
+}
+
+// --------------------------------------------------------------------------
+// Overlay
+// --------------------------------------------------------------------------
+.color-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba($ntc-black, 0.6) 100%);
+  border-radius: inherit;
+  z-index: 1;
+}
+
+// --------------------------------------------------------------------------
+// Visualmente oculto (accesibilidad)
+// --------------------------------------------------------------------------
+.visually-hidden {
+  @include visually-hidden();
+}
+
+// --------------------------------------------------------------------------
+// Skip link (accesibilidad)
+// --------------------------------------------------------------------------
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: $z-index-preloader;
+  padding: 1rem 2rem;
+  background: $ntc-primary;
+  color: $ntc-white;
+  font-weight: $font-weight-semibold;
+  @include transition();
+  
+  &:focus {
+    top: 0;
+  }
+}

@@ -1,0 +1,493 @@
+// ==========================================================================
+// Tour Pages — NTC Luxury Travels
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Breadcrumb Section (todas las páginas internas)
+// --------------------------------------------------------------------------
+.breadcrumb-section {
+  position: relative;
+  padding: 12rem 0 8rem;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba($ntc-secondary, 0.7) 0%,
+      rgba($ntc-secondary, 0.9) 100%
+    );
+  }
+  
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+  
+  h1 {
+    color: $ntc-white;
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    
+    @include respond-below('md') {
+      font-size: 3rem;
+    }
+  }
+  
+  .breadcrumb {
+    justify-content: center;
+    margin-bottom: 0;
+    padding: 0;
+    background: transparent;
+    
+    li {
+      color: rgba($ntc-white, 0.8);
+      font-size: 1.6rem;
+      
+      &::before {
+        color: rgba($ntc-white, 0.5);
+      }
+      
+      a {
+        color: $ntc-primary;
+        
+        &:hover {
+          color: $ntc-white;
+        }
+      }
+      
+      &.active {
+        color: rgba($ntc-white, 0.8);
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Tour Single / Detail
+// --------------------------------------------------------------------------
+.tour-single {
+  padding: 8rem 0;
+  
+  @include respond-below('md') {
+    padding: 5rem 0;
+  }
+}
+
+.tour-header {
+  margin-bottom: 3rem;
+  
+  .tour-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    
+    h1 {
+      font-size: 3.2rem;
+      margin-bottom: 0;
+      
+      @include respond-below('md') {
+        font-size: 2.4rem;
+      }
+    }
+    
+    .tour-price {
+      text-align: right;
+      
+      .price {
+        font-size: 3rem;
+        font-weight: $font-weight-bold;
+        color: $ntc-primary;
+      }
+      
+      span {
+        display: block;
+        color: $ntc-gray-500;
+        font-size: $font-size-sm;
+      }
+    }
+  }
+  
+  .tour-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: $ntc-gray-600;
+      
+      i {
+        color: $ntc-primary;
+        font-size: 1.8rem;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Tour Gallery
+// --------------------------------------------------------------------------
+.tour-gallery {
+  margin-bottom: 4rem;
+  
+  .gallery-main {
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    
+    img {
+      width: 100%;
+      height: 50rem;
+      object-fit: cover;
+      
+      @include respond-below('md') {
+        height: 35rem;
+      }
+    }
+  }
+  
+  .gallery-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    
+    @include respond-below('sm') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .thumb {
+      border-radius: $border-radius;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.7;
+      @include transition();
+      
+      &:hover,
+      &.active {
+        opacity: 1;
+      }
+      
+      img {
+        width: 100%;
+        height: 10rem;
+        object-fit: cover;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Tour Info Table
+// --------------------------------------------------------------------------
+.tour-info-table {
+  margin-bottom: 4rem;
+  
+  table {
+    width: 100%;
+    background-color: $ntc-gray-100;
+    border-radius: $border-radius;
+    overflow: hidden;
+    
+    td {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid $ntc-gray-200;
+      
+      i {
+        color: $ntc-primary;
+        margin-right: 1rem;
+        width: 2rem;
+        text-align: center;
+      }
+      
+      &:last-child {
+        border-right: 1px solid $ntc-gray-200;
+      }
+    }
+    
+    tr:last-child td {
+      border-bottom: none;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Tour Description boxes
+// --------------------------------------------------------------------------
+.tour-description {
+  margin-bottom: 4rem;
+  
+  h4 {
+    margin-bottom: 2rem;
+  }
+  
+  .desc-box {
+    background-color: $ntc-gray-100;
+    padding: 2rem;
+    border-radius: $border-radius;
+    margin-bottom: 1.5rem;
+    
+    h5 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    
+    p {
+      margin-bottom: 0;
+      color: $ntc-gray-600;
+    }
+    
+    ul {
+      li {
+        padding: 0.5rem 0;
+        color: $ntc-gray-600;
+        
+        i {
+          color: $ntc-primary;
+          margin-right: 1rem;
+          
+          &.fa-close {
+            color: $ntc-danger;
+          }
+        }
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Tour Itinerary (Accordion)
+// --------------------------------------------------------------------------
+.tour-itinerary {
+  margin-bottom: 4rem;
+  
+  h4 {
+    margin-bottom: 2rem;
+  }
+  
+  .accrodion-grp {
+    .accrodion {
+      background-color: $ntc-white;
+      border-radius: $border-radius;
+      margin-bottom: 1.5rem;
+      box-shadow: $box-shadow-sm;
+      overflow: hidden;
+      
+      &.active {
+        .accrodion-title {
+          background-color: $ntc-primary;
+          
+          h5 {
+            color: $ntc-white;
+            
+            span {
+              background-color: rgba($ntc-white, 0.2);
+            }
+          }
+        }
+      }
+    }
+    
+    .accrodion-title {
+      padding: 1.5rem 2rem;
+      cursor: pointer;
+      @include transition();
+      
+      h5 {
+        margin-bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        
+        span {
+          background-color: $ntc-primary;
+          color: $ntc-white;
+          padding: 0.5rem 1.5rem;
+          border-radius: $border-radius;
+          font-size: $font-size-sm;
+        }
+      }
+    }
+    
+    .accrodion-content {
+      padding: 2rem;
+      border-top: 1px solid $ntc-gray-100;
+      
+      p {
+        margin-bottom: 0;
+        color: $ntc-gray-600;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Tour Map
+// --------------------------------------------------------------------------
+.tour-map {
+  margin-bottom: 4rem;
+  
+  h4 {
+    margin-bottom: 2rem;
+  }
+  
+  .map {
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    
+    iframe {
+      width: 100%;
+      height: 40rem;
+      border: none;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Tour Reviews
+// --------------------------------------------------------------------------
+.tour-reviews {
+  margin-bottom: 4rem;
+  
+  h4 {
+    margin-bottom: 2rem;
+  }
+  
+  .review-summary {
+    display: flex;
+    gap: 4rem;
+    margin-bottom: 4rem;
+    
+    @include respond-below('md') {
+      flex-direction: column;
+      gap: 2rem;
+    }
+    
+    .review-score {
+      background-color: $ntc-secondary;
+      color: $ntc-white;
+      padding: 3rem;
+      border-radius: $border-radius-lg;
+      text-align: center;
+      min-width: 20rem;
+      
+      .score {
+        font-size: 4rem;
+        font-weight: $font-weight-bold;
+        margin-bottom: 0.5rem;
+      }
+      
+      .score-text {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+      }
+      
+      .review-count {
+        font-size: $font-size-sm;
+        opacity: 0.8;
+      }
+    }
+    
+    .review-bars {
+      flex: 1;
+      
+      .progress-item {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+        
+        p {
+          width: 12rem;
+          margin-bottom: 0;
+          font-size: $font-size-sm;
+        }
+        
+        .progress {
+          flex: 1;
+          height: 0.8rem;
+          border-radius: $border-radius;
+          background-color: $ntc-gray-200;
+          
+          .progress-bar {
+            background-color: $ntc-primary;
+            border-radius: $border-radius;
+          }
+        }
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Review Comments
+// --------------------------------------------------------------------------
+.review-list {
+  .comment-box {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid $ntc-gray-200;
+    
+    @include respond-below('sm') {
+      flex-direction: column;
+    }
+    
+    &:last-child {
+      border-bottom: none;
+    }
+    
+    .comment-image {
+      width: 8rem;
+      height: 8rem;
+      flex-shrink: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    
+    .comment-content {
+      flex: 1;
+      
+      h5 {
+        margin-bottom: 0.5rem;
+      }
+      
+      .comment-date {
+        font-size: $font-size-sm;
+        color: $ntc-gray-500;
+        margin-bottom: 1rem;
+      }
+      
+      .comment-rate {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        
+        .comment-title {
+          font-weight: $font-weight-semibold;
+          color: $ntc-secondary;
+        }
+      }
+      
+      p {
+        color: $ntc-gray-600;
+      }
+    }
+  }
+}

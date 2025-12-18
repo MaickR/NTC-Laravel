@@ -1,0 +1,197 @@
+// ==========================================================================
+// Mixins SCSS — NTC Luxury Travels
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Responsive Breakpoints
+// --------------------------------------------------------------------------
+/// Mixin para media queries responsive
+/// @param {String} $breakpoint - Nombre del breakpoint (sm, md, lg, xl, xxl)
+/// @example scss
+///   @include respond-to('md') { ... }
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (min-width: 576px) { @content; }
+  } @else if $breakpoint == 'md' {
+    @media (min-width: 768px) { @content; }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: 992px) { @content; }
+  } @else if $breakpoint == 'xl' {
+    @media (min-width: 1200px) { @content; }
+  } @else if $breakpoint == 'xxl' {
+    @media (min-width: 1400px) { @content; }
+  }
+}
+
+/// Mixin para media queries hasta un breakpoint
+/// @param {String} $breakpoint - Nombre del breakpoint
+@mixin respond-below($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (max-width: 575.98px) { @content; }
+  } @else if $breakpoint == 'md' {
+    @media (max-width: 767.98px) { @content; }
+  } @else if $breakpoint == 'lg' {
+    @media (max-width: 991.98px) { @content; }
+  } @else if $breakpoint == 'xl' {
+    @media (max-width: 1199.98px) { @content; }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Tipografía
+// --------------------------------------------------------------------------
+/// Mixin para títulos con estilos consistentes
+/// @param {Number} $size - Tamaño en rem
+/// @param {Number} $weight - Peso de fuente
+@mixin heading($size: 2.4rem, $weight: 700) {
+  font-family: $font-family-heading;
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height-heading;
+  color: $ntc-secondary;
+}
+
+/// Mixin para texto truncado con elipsis
+/// @param {Number} $lines - Número de líneas antes de truncar
+@mixin text-truncate-lines($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// --------------------------------------------------------------------------
+// Efectos y Transiciones
+// --------------------------------------------------------------------------
+/// Mixin para transiciones suaves
+/// @param {String} $property - Propiedad CSS (all por defecto)
+/// @param {String} $duration - Duración
+/// @param {String} $easing - Función de easing
+@mixin transition($property: all, $duration: 0.3s, $easing: ease-in-out) {
+  transition: $property $duration $easing;
+}
+
+/// Mixin para efecto hover en cards
+@mixin card-hover() {
+  @include transition(transform);
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $box-shadow-lg;
+  }
+}
+
+/// Mixin para overlay con gradiente
+/// @param {Color} $color - Color base del overlay
+/// @param {Number} $opacity - Opacidad (0-1)
+@mixin overlay-gradient($color: $ntc-black, $opacity: 0.5) {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba($color, $opacity) 100%);
+    z-index: 1;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Layout
+// --------------------------------------------------------------------------
+/// Mixin para centrar elementos con flexbox
+@mixin flex-center() {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/// Mixin para grid de cards responsive
+/// @param {Number} $min-width - Ancho mínimo de cada card
+/// @param {Number} $gap - Espacio entre cards
+@mixin card-grid($min-width: 300px, $gap: 2rem) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax($min-width, 1fr));
+  gap: $gap;
+}
+
+/// Mixin para aspect ratio (útil para imágenes)
+/// @param {Number} $width - Proporción de ancho
+/// @param {Number} $height - Proporción de alto
+@mixin aspect-ratio($width: 16, $height: 9) {
+  aspect-ratio: #{$width} / #{$height};
+  object-fit: cover;
+}
+
+// --------------------------------------------------------------------------
+// Botones
+// --------------------------------------------------------------------------
+/// Mixin para botón primario NTC
+@mixin btn-ntc-primary() {
+  display: inline-block;
+  padding: 1.2rem 3rem;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $ntc-white;
+  text-decoration: none;
+  background-color: $ntc-primary;
+  border: 2px solid $ntc-primary;
+  border-radius: $border-radius;
+  cursor: pointer;
+  @include transition();
+  
+  &:hover,
+  &:focus {
+    color: $ntc-white;
+    background-color: $ntc-primary-dark;
+    border-color: $ntc-primary-dark;
+  }
+}
+
+/// Mixin para botón outline
+@mixin btn-ntc-outline() {
+  display: inline-block;
+  padding: 1.2rem 3rem;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $ntc-primary;
+  text-decoration: none;
+  background-color: transparent;
+  border: 2px solid $ntc-primary;
+  border-radius: $border-radius;
+  cursor: pointer;
+  @include transition();
+  
+  &:hover,
+  &:focus {
+    color: $ntc-white;
+    background-color: $ntc-primary;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Accesibilidad
+// --------------------------------------------------------------------------
+/// Mixin para ocultar visualmente pero mantener accesible
+@mixin visually-hidden() {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// Mixin para focus visible accesible
+@mixin focus-visible() {
+  &:focus-visible {
+    outline: 3px solid $ntc-primary;
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,24 @@
+// ==========================================================================
+// Bootstrap Customization — NTC Luxury Travels
+// ==========================================================================
+
+// Importar variables de Bootstrap antes de sobrescribir
+// Las variables personalizadas ya están en _variables.scss
+
+// Opcional: deshabilitar componentes no usados para reducir tamaño
+// $enable-caret: true;
+// $enable-rounded: true;
+// $enable-shadows: false;
+// $enable-gradients: false;
+// $enable-transitions: true;
+// $enable-reduced-motion: true;
+// $enable-grid-classes: true;
+// $enable-button-pointers: true;
+// $enable-rfs: true;
+// $enable-validation-icons: true;
+// $enable-negative-margins: false;
+// $enable-deprecation-messages: true;
+// $enable-important-utilities: true;
+
+// Importar Bootstrap
+@import 'bootstrap/scss/bootstrap';

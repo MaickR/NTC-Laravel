@@ -1,0 +1,311 @@
+// ==========================================================================
+// Footer — NTC Luxury Travels
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Footer principal
+// --------------------------------------------------------------------------
+.footer {
+  background-color: $ntc-secondary;
+  color: rgba($ntc-white, 0.8);
+  padding-top: 8rem;
+  
+  a {
+    color: rgba($ntc-white, 0.8);
+    
+    &:hover {
+      color: $ntc-primary;
+    }
+  }
+  
+  @include respond-below('md') {
+    padding-top: 5rem;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Footer upper (widgets)
+// --------------------------------------------------------------------------
+.footer-upper {
+  padding-bottom: 4rem;
+  border-bottom: 1px solid rgba($ntc-white, 0.1);
+}
+
+.footer-widget {
+  margin-bottom: 3rem;
+  
+  h4,
+  .footer-title {
+    color: $ntc-white;
+    font-size: 2rem;
+    font-weight: $font-weight-semibold;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 1.5rem;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 5rem;
+      height: 0.3rem;
+      background-color: $ntc-primary;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Widget About
+// --------------------------------------------------------------------------
+.footer-about {
+  .footer-logo {
+    margin-bottom: 2rem;
+    
+    img {
+      height: 5rem;
+      width: auto;
+    }
+  }
+  
+  p {
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+  
+  .footer-social {
+    display: flex;
+    gap: 1rem;
+    
+    a {
+      @include flex-center();
+      width: 4rem;
+      height: 4rem;
+      background-color: rgba($ntc-white, 0.1);
+      border-radius: 50%;
+      font-size: 1.6rem;
+      @include transition();
+      
+      &:hover {
+        background-color: $ntc-primary;
+        color: $ntc-white;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Widget Links
+// --------------------------------------------------------------------------
+.footer-links {
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    
+    li {
+      a {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        
+        &::before {
+          content: '\f105';
+          font-family: 'Font Awesome 6 Free';
+          font-weight: 900;
+          font-size: 1.2rem;
+          color: $ntc-primary;
+        }
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Widget Contacto
+// --------------------------------------------------------------------------
+.footer-contact {
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    
+    li {
+      display: flex;
+      gap: 1.5rem;
+      
+      i {
+        color: $ntc-primary;
+        font-size: 2rem;
+        width: 2rem;
+        text-align: center;
+        flex-shrink: 0;
+        margin-top: 0.3rem;
+      }
+      
+      span {
+        line-height: 1.6;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Widget Newsletter
+// --------------------------------------------------------------------------
+.footer-newsletter {
+  p {
+    margin-bottom: 2rem;
+  }
+  
+  form {
+    display: flex;
+    gap: 1rem;
+    
+    @include respond-below('sm') {
+      flex-direction: column;
+    }
+  }
+  
+  input[type='email'] {
+    flex: 1;
+    padding: 1.2rem 1.5rem;
+    background-color: rgba($ntc-white, 0.1);
+    border: 1px solid rgba($ntc-white, 0.2);
+    color: $ntc-white;
+    
+    &::placeholder {
+      color: rgba($ntc-white, 0.5);
+    }
+    
+    &:focus {
+      border-color: $ntc-primary;
+      background-color: rgba($ntc-white, 0.15);
+    }
+  }
+  
+  button {
+    @include btn-ntc-primary();
+    white-space: nowrap;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Footer middle (payment, language)
+// --------------------------------------------------------------------------
+.footer-middle {
+  padding: 3rem 0;
+  border-bottom: 1px solid rgba($ntc-white, 0.1);
+  
+  .footer-payment {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    
+    span {
+      font-weight: $font-weight-medium;
+      color: $ntc-white;
+    }
+    
+    ul {
+      display: flex;
+      gap: 1rem;
+      
+      i {
+        font-size: 2.5rem;
+        color: rgba($ntc-white, 0.6);
+        @include transition();
+        
+        &:hover {
+          color: $ntc-white;
+        }
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Footer copyright
+// --------------------------------------------------------------------------
+.footer-copyright {
+  padding: 2rem 0;
+  
+  .copyright-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    background-color: rgba($ntc-white, 0.05);
+    border-radius: $border-radius;
+    
+    @include respond-below('md') {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+  
+  .copyright-text {
+    p {
+      margin: 0;
+      font-size: $font-size-sm;
+    }
+  }
+  
+  .social-links {
+    ul {
+      display: flex;
+      gap: 1.5rem;
+      
+      a {
+        font-size: 1.6rem;
+        
+        &:hover {
+          color: $ntc-primary;
+        }
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Back to top
+// --------------------------------------------------------------------------
+#back-to-top {
+  position: fixed;
+  bottom: 3rem;
+  right: 3rem;
+  z-index: $z-index-sticky;
+  opacity: 0;
+  visibility: hidden;
+  @include transition();
+  
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  a {
+    @include flex-center();
+    width: 5rem;
+    height: 5rem;
+    background-color: $ntc-primary;
+    color: $ntc-white;
+    border-radius: 50%;
+    font-size: 2rem;
+    box-shadow: $box-shadow;
+    @include transition();
+    
+    &::before {
+      content: '\f106';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+    }
+    
+    &:hover {
+      background-color: $ntc-primary-dark;
+      transform: translateY(-5px);
+    }
+  }
+}
