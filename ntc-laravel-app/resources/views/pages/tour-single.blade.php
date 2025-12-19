@@ -10,5 +10,4 @@
 
 @push('scripts')
     <script src="js/custom-accordian.js"></script>
-    <script src="js/custom-nav.js"></script>
 @endpush

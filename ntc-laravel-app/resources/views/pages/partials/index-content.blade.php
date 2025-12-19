@@ -3,24 +3,24 @@
       <div class="slider">
         <div class="swiper-container">
           <div class="swiper-wrapper">
-            <div class="swiper-slide">
+            {{-- Slide 1: Egypt on Dahabiya --}}
+            <div class="swiper-slide" data-headline="Egypt on Dahabiya — Sail the Nile in Private" data-subtext="Sept 16–26, 2026 · 11 days · Exclusive Experience">
               <div class="slide-inner">
-                <div class="slide-image" style="background-image: url(images/slider/6.jpg)"></div>
-
+                <div class="slide-image" style="background-image: url({{ asset('images/destinos/egipto/dahabiya.jpg') }})" role="img" aria-label="Dahabiya sailing boat on the Nile River in Egypt"></div>
                 <div class="soft-overlay"></div>
               </div>
             </div>
-            <div class="swiper-slide">
+            {{-- Slide 2: Incredible India --}}
+            <div class="swiper-slide" data-headline="India — A Journey of Contrasts and Spirituality" data-subtext="Apr 22–May 3, 2026 · 12 days · Cultural Immersion">
               <div class="slide-inner">
-                <div class="slide-image" style="background-image: url(images/slider/7.jpg)"></div>
-
+                <div class="slide-image" style="background-image: url({{ asset('images/destinos/india/india-journey.jpg') }})" role="img" aria-label="Majestic temples and spiritual landscapes of India"></div>
                 <div class="soft-overlay"></div>
               </div>
             </div>
-            <div class="swiper-slide">
+            {{-- Slide 3: Andalucía, Spain --}}
+            <div class="swiper-slide" data-headline="Andalucía — Tradition, Flamenco and Palaces" data-subtext="May 5–16, 2026 · 12 days · Early Booking Available">
               <div class="slide-inner">
-                <div class="slide-image" style="background-image: url(images/slider/8.jpg)"></div>
-
+                <div class="slide-image" style="background-image: url({{ asset('images/destinos/andalucia/andalucia-principal.jpeg') }})" role="img" aria-label="Beautiful architecture and traditions of Andalucía, Spain"></div>
                 <div class="soft-overlay"></div>
               </div>
             </div>
@@ -33,50 +33,9 @@
 
       <div class="banner-content position-absolute">
         <div class="entry-meta mb-0">
-          <!-- <span class="entry-category"><a href="tour-grid.html" class="white"> Travelin</a></span> -->
         </div>
-        <h1 class="mb-0"><a href="tour-single.html" class="white">Plan your dream vacation</a></h1>
-        <div class="banner-booking mt-3">
-          <div class="form-content-in d-flex align-items-center justify-content-center gap-3 p-3">
-            <div class="form-group">
-              <div class="input-box">
-                <select class="niceSelect">
-                  <option value="1">Destination</option>
-                  <option value="2">Argentina</option>
-                  <option value="3">Belgium</option>
-                  <option value="4">Canada</option>
-                  <option value="5">Denmark</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-group">
-              <div class="input-box">
-                <input type="date" name="date" />
-              </div>
-            </div>
-            <div class="form-group">
-              <div class="input-box">
-                <select class="niceSelect">
-                  <option value="1">Travel Type</option>
-                  <option value="2">City Tour</option>
-                  <option value="3">Family Tour</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-group">
-              <div class="input-box">
-                <select class="niceSelect">
-                  <option value="1">Tour Duration</option>
-                  <option value="2">5 days</option>
-                  <option value="3">7 Days</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-group">
-              <a href="#" class="nir-btn px-4 py-1 d-flex">Search</a>
-            </div>
-          </div>
-        </div>
+        <h1 class="mb-0"><a href="{{ url('/tours') }}" class="white" id="banner-headline">Egypt on Dahabiya — Sail the Nile in Private</a></h1>
+        <p class="text-white text-center mt-2" id="banner-subtext">Sept 16–26, 2026 · 11 days · Exclusive Experience</p>
       </div>
     </section>
     <!-- banner ends -->

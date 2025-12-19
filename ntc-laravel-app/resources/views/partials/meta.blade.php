@@ -56,7 +56,7 @@
     "name": "NTC Luxury Travels",
     "description": "Premium travel experiences and luxury tour packages",
     "url": "{{ config('app.url') }}",
-    "logo": "{{ asset('images/logo.png') }}",
+    "logo": "{{ asset('images/logo-NTC-bg.png') }}",
     "telephone": "+1-800-NTC-TOUR",
     "email": "info@ntcluxurytravels.com",
     "address": {

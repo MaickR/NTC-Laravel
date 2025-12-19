@@ -8,6 +8,4 @@
     @include('pages.partials.error-404-content')
 @endsection
 
-@push('scripts')
-    <script src="js/custom-nav.js"></script>
-@endpush
+{{-- Scripts adicionales cargados desde layout --}}

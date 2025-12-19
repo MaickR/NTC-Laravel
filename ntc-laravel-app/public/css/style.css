@@ -1828,13 +1828,36 @@ header #navbar {
   animation-name: slideInUp;
 }
 .main_header_area .register-login a {
-  font-size: 15px;
-  text-transform: uppercase;
-  color: #777;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+  color: #fff;
+  background: linear-gradient(135deg, #029e9d 0%, #017a79 100%);
+  padding: 10px 20px;
+  border-radius: 25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(2, 158, 157, 0.35);
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+}
+.main_header_area .register-login a:hover {
+  background: linear-gradient(135deg, #017a79 0%, #015f5e 100%);
+  box-shadow: 0 6px 20px rgba(2, 158, 157, 0.45);
+  transform: translateY(-2px);
+  color: #fff;
+}
+.main_header_area .register-login a i {
+  font-size: 16px;
 }
 .main_header_area .register-login .dropdown a {
   color: #777 !important;
   text-transform: capitalize;
+  background: none;
+  box-shadow: none;
+  padding: 5px 10px;
 }
 .main_header_area .register-login .btn-info {
   border: none;
@@ -1846,7 +1869,12 @@ header #navbar {
 }
 
 .main_header_area .header_menu.fixed-top .register-login a {
-  color: #777 !important;
+  color: #fff !important;
+  background: linear-gradient(135deg, #029e9d 0%, #017a79 100%);
+}
+.main_header_area .header_menu.fixed-top .register-login a:hover {
+  background: linear-gradient(135deg, #017a79 0%, #015f5e 100%);
+  color: #fff !important;
 }
 .main_header_area .header_menu.fixed-top .register-login a.nir-btn {
   color: #fff !important;
@@ -1992,46 +2020,46 @@ header #navbar {
 }
 .header_menu .navbar.navbar-default .nav.navbar-nav li.submenu .dropdown-menu {
   border: none;
-  padding: 0px;
-  border-radius: 0px;
-  box-shadow: none;
+  padding: 6px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  border: 1px solid rgba(2, 158, 157, 0.12);
+  min-width: auto;
+  width: auto;
+  margin-top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 100%;
 }
 .header_menu .navbar.navbar-default .nav.navbar-nav li.submenu .dropdown-menu:before {
-  content: "";
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 10px 10px 0 10px;
-  border-color: #eeeeee transparent transparent transparent;
-  position: absolute;
-  right: 24px;
-  top: 45px;
-  z-index: 3;
-  opacity: 0;
-  transition: all 400ms linear;
+  display: none;
 }
 .header_menu .navbar.navbar-default .nav.navbar-nav li.submenu .dropdown-menu li {
   display: block;
   float: none;
-  margin-right: 0px;
-  border-bottom: 1px dashed #f1f1f1;
+  margin: 0;
+  padding: 0;
+  border-bottom: none;
+  border-radius: 4px;
 }
 .header_menu .navbar.navbar-default .nav.navbar-nav li.submenu .dropdown-menu li a {
-  line-height: 2.5;
-  color: #777;
-  font-size: 14px;
-  padding: 3px 20px;
-  font-weight: 400;
-  letter-spacing: 0.3px;
-  transition: all 150ms linear;
-  display: flex;
+  line-height: 1.6;
+  color: #555;
+  font-size: 13px;
+  padding: 8px 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  transition: all 200ms ease;
+  display: block;
   text-transform: capitalize;
-  align-items: center;
-  justify-content: space-between;
+  text-align: center;
+  border-radius: 4px;
+  white-space: nowrap;
 }
 .header_menu .navbar.navbar-default .nav.navbar-nav li.submenu .dropdown-menu li a:hover {
-  background: #029e9d;
-  color: #fff;
+  background: rgba(2, 158, 157, 0.1);
+  color: #029e9d;
 }
 .header_menu .navbar.navbar-default .nav.navbar-nav li.submenu .dropdown-menu li:last-child {
   border-bottom: none;
@@ -2535,7 +2563,13 @@ nav.navbar.navbar-default.navbar-sticky-in .logo-black {
     width: 200px;
   }
 }
-@media (max-width: 1100px) {
+
+/* ============================================================
+   NTC - Menú Responsivo y Hamburguesa
+   ============================================================ */
+
+/* Tablets grandes (1100px - 992px): Mostrar login pero ocultar otros */
+@media (max-width: 1100px) and (min-width: 992px) {
   .slicknav_btn.slicknav_open:before, .slicknav_btn.slicknav_collapsed:before,
   .headerstye-1 .navbar-sticky-in .slicknav_btn.slicknav_open:before,
   .headerstye-1 .navbar-sticky-in .slicknav_btn.slicknav_collapsed:before {
@@ -2546,8 +2580,241 @@ nav.navbar.navbar-default.navbar-sticky-in .logo-black {
     color: #fff !important;
   }
   .dropdown-toggle::after, .search-wrapper,
-  .header_menu .navbar.navbar-default a.cart-icon, .register-login {
+  .header_menu .navbar.navbar-default a.cart-icon {
     display: none !important;
+  }
+  /* Mantener visible register-login en tablets */
+  .register-login {
+    display: flex !important;
+  }
+  .register-login a {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  /* Ajustar navegación en tablets */
+  .navbar-nav > li > a {
+    padding: 10px 8px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Móviles y tablets pequeñas (< 992px): Menú hamburguesa */
+@media (max-width: 991px) {
+  .slicknav_btn.slicknav_open:before, .slicknav_btn.slicknav_collapsed:before,
+  .headerstye-1 .navbar-sticky-in .slicknav_btn.slicknav_open:before,
+  .headerstye-1 .navbar-sticky-in .slicknav_btn.slicknav_collapsed:before {
+    color: #444 !important;
+  }
+  .headerstye-1 .slicknav_btn.slicknav_open:before,
+  .headerstye-1 .slicknav_btn.slicknav_collapsed:before {
+    color: #fff !important;
+  }
+  .dropdown-toggle::after, .search-wrapper,
+  .header_menu .navbar.navbar-default a.cart-icon {
+    display: none !important;
+  }
+  /* Ocultar menú desktop y login en móvil */
+  .navbar-collapse1,
+  .register-login {
+    display: none !important;
+  }
+  /* Contenedor del menú hamburguesa */
+  #slicknav-mobile {
+    display: block !important;
+    flex: 1;
+    text-align: right;
+  }
+  /* Botón hamburguesa */
+  .slicknav_btn {
+    display: inline-block !important;
+    background: transparent;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    position: relative;
+  }
+  .slicknav_btn .slicknav_icon {
+    display: block;
+  }
+  .slicknav_btn .slicknav_icon-bar {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background-color: #029e9d;
+    border-radius: 2px;
+    margin: 5px 0;
+    transition: all 0.3s ease;
+  }
+  /* Menú desplegable móvil */
+  .slicknav_nav {
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 0 0 12px 12px;
+    padding: 20px 0;
+    margin-top: 10px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+  }
+  /* Items del menú - centrados */
+  .slicknav_nav > li {
+    display: block;
+    border-bottom: 1px solid #f0f0f0;
+    text-align: center;
+  }
+  .slicknav_nav > li:last-child {
+    border-bottom: none;
+  }
+  /* Links principales */
+  .slicknav_nav > li > a {
+    display: block;
+    padding: 14px 20px;
+    color: #333;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .slicknav_nav > li > a:hover,
+  .slicknav_nav > li.active > a {
+    background: #f8f9fa;
+    color: #029e9d;
+  }
+  /* Contenedor de items con submenú (Blog, Contact) */
+  .slicknav_nav .slicknav_row,
+  .slicknav_nav .slicknav_parent-link,
+  .slicknav_nav .slicknav_item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    padding: 0;
+  }
+  .slicknav_nav .slicknav_row a,
+  .slicknav_nav .slicknav_parent-link a,
+  .slicknav_nav .slicknav_item a {
+    flex: 0 0 auto;
+    padding: 14px 8px;
+    text-align: center;
+  }
+  /* Flecha de expandir/colapsar */
+  .slicknav_nav .slicknav_arrow,
+  .slicknav_nav .slicknav_item > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: #e8f5f5;
+    border-radius: 50%;
+    color: #029e9d;
+    font-size: 11px;
+    margin-left: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+  .slicknav_nav .slicknav_arrow:hover,
+  .slicknav_nav .slicknav_item > span:hover {
+    background: #029e9d;
+    color: #fff;
+  }
+  /* Ocultar flecha icon-arrow-down en menú móvil */
+  .slicknav_nav .icon-arrow-down,
+  .slicknav_nav [class^="icon-arrow"],
+  .slicknav_nav i.icon-arrow-down {
+    display: none !important;
+  }
+  /* ========== Submenús desplegables móvil ========== */
+  .slicknav_nav ul.slicknav_hidden {
+    display: none !important;
+  }
+  /* Contenedor del submenú */
+  .slicknav_nav > li > ul,
+  .slicknav_nav .slicknav_parent > ul {
+    position: relative !important;
+    display: none;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    padding: 15px 0;
+    margin: 10px 20px 0 20px;
+    border-radius: 10px;
+    border-top: none;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.06);
+    list-style: none;
+    overflow: hidden;
+  }
+  /* Cuando el submenú está abierto */
+  .slicknav_nav > li.slicknav_open > ul,
+  .slicknav_nav .slicknav_parent.slicknav_open > ul {
+    display: block !important;
+  }
+  /* Items del submenú */
+  .slicknav_nav ul li {
+    text-align: center;
+    border-bottom: none;
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  /* Links del submenú */
+  .slicknav_nav ul li a {
+    display: block;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+    margin: 0 10px;
+    border-radius: 6px;
+  }
+  .slicknav_nav ul li a:hover {
+    color: #029e9d;
+    background: rgba(2, 158, 157, 0.08);
+    border-left-color: #029e9d;
+  }
+  /* Separador entre items del submenú */
+  .slicknav_nav ul li + li {
+    margin-top: 5px;
+  }
+  /* Ocultar iconos duplicados de submenú */
+  .slicknav_nav .slicknav_row .slicknav_arrow {
+    display: none;
+  }
+  .slicknav_nav .slicknav_item .slicknav_arrow {
+    display: inline-flex;
+  }
+  /* Link de login en menú móvil - destacado */
+  .slicknav_nav .mobile-login-link {
+    background: linear-gradient(135deg, #029e9d 0%, #017a79 100%);
+    margin: 20px 20px 10px 20px;
+    border-radius: 10px;
+    border-bottom: none !important;
+  }
+  .slicknav_nav .mobile-login-link a {
+    color: #fff !important;
+    text-align: center;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px 20px;
+  }
+  .slicknav_nav .mobile-login-link a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+  }
+  .slicknav_nav .mobile-login-link a i {
+    margin-right: 8px;
+  }
+  /* Navbar flex en móvil */
+  .navbar-flex {
+    flex-wrap: nowrap;
+  }
+  .navbar-header {
+    flex-shrink: 0;
   }
 }
 /* ========================================= */
@@ -7814,5 +8081,49 @@ ul.sidebar-tags li a:hover {
   }
   .home-eight .faq-section .stacked-img {
     width: 35% !important;
+  }
+}
+
+/* ============================================================
+   NTC Luxury Travels - Logo Responsivo
+   ============================================================ */
+.logo-ntc {
+  display: block;
+  width: auto;
+  height: 44px;
+  max-width: 100%;
+  object-fit: contain;
+  transition: height 0.3s ease;
+}
+
+/* Tablets y dispositivos medianos */
+@media (max-width: 991px) {
+  .logo-ntc {
+    height: 38px;
+  }
+}
+
+/* Móviles */
+@media (max-width: 767px) {
+  .logo-ntc {
+    height: 34px;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+  .logo-ntc {
+    height: 30px;
+  }
+}
+
+/* Header fijo (sticky) - Logo más compacto */
+.header_menu.fixed-top .logo-ntc {
+  height: 36px;
+}
+
+@media (max-width: 767px) {
+  .header_menu.fixed-top .logo-ntc {
+    height: 30px;
   }
 }

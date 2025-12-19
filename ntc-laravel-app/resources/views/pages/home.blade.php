@@ -9,19 +9,21 @@
 
 @push('scripts')
     <script src="js/custom-swiper2.js"></script>
-    <script src="js/custom-nav.js"></script>
     <script>
-      // Evita errores cuando el markup del contador no está presente.
-      const elementoDias = document.getElementById('days');
-      const elementoHoras = document.getElementById('hours');
-      const elementoMinutos = document.getElementById('minutes');
-      const elementoSegundos = document.getElementById('seconds');
-      const elementoTimer = document.querySelector('.timer');
+      document.addEventListener('DOMContentLoaded', function () {
+        // Evita errores cuando el markup del contador no está presente.
+        const elementoDias = document.getElementById('days');
+        const elementoHoras = document.getElementById('hours');
+        const elementoMinutos = document.getElementById('minutes');
+        const elementoSegundos = document.getElementById('seconds');
+        const elementoTimer = document.querySelector('.timer');
 
-      if (!elementoDias || !elementoHoras || !elementoMinutos || !elementoSegundos) {
-        // Esta vista no contiene el contador; no ejecutar.
-        // (Mantiene consola limpia y evita fallos por null).
-      } else {
+        if (!elementoDias || !elementoHoras || !elementoMinutos || !elementoSegundos) {
+          // Esta vista no contiene el contador; no ejecutar.
+          // (Mantiene consola limpia y evita fallos por null).
+          return;
+        }
+
         // Revisar si ya existe una fecha de inicio en localStorage
         let fechaInicioIso = localStorage.getItem('fechaInicio');
 
@@ -56,6 +58,6 @@
             }
           }
         }, 1000);
-      }
+      });
     </script>
 @endpush

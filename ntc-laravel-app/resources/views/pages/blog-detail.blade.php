@@ -8,6 +8,4 @@
     @include('pages.partials.blog-detail-content')
 @endsection
 
-@push('scripts')
-    <script src="js/custom-nav.js"></script>
-@endpush
+{{-- Scripts adicionales cargados desde layout --}}
