@@ -25,13 +25,14 @@
               </div>
             </div>
           </div>
+          <div class="swiper-pagination"></div>
         </div>
       </div>
       <!-- Add Arrows -->
       <div class="swiper-button-next"></div>
       <div class="swiper-button-prev"></div>
 
-      <div class="banner-content position-absolute">
+      <div class="banner-content position-absolute w-100 text-center px-3">
         <div class="entry-meta mb-0">
         </div>
         <h1 class="mb-0"><a href="{{ url('/tours') }}" class="white" id="banner-headline">Egypt on Dahabiya — Sail the Nile in Private</a></h1>

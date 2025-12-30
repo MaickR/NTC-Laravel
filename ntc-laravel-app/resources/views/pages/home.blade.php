@@ -8,7 +8,7 @@
 @endsection
 
 @push('scripts')
-    <script src="js/custom-swiper2.js"></script>
+    <script src="{{ asset('js/custom-swiper2.js') }}"></script>
     <script>
       document.addEventListener('DOMContentLoaded', function () {
         // Evita errores cuando el markup del contador no está presente.

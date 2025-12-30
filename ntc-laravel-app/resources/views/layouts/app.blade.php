@@ -36,6 +36,9 @@
     <!-- Font Awesome 5.11.2 (all.min.css incluye solid, brands, regular) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.11.2/css/all.min.css" />
 
+    {{-- Assets con Vite (HMR en desarrollo) --}}
+    @vite(['resources/scss/app.scss', 'resources/js/app.js'])
+
     {{-- ===================== CSS Personalizado ===================== --}}
     <link href="css/style.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="fonts/line-icons.css" type="text/css" />
